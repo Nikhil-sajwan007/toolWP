@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Kadence Block Preview Tool</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      gap: 20px;
+      padding: 20px;
+    }
+    textarea {
+      width: 40%;
+      height: 90vh;
+      font-family: monospace;
+      font-size: 14px;
+      border: 1px solid #ccc;
+      padding: 10px;
+      resize: none;
+    }
+    iframe {
+      width: 60%;
+      height: 90vh;
+      border: 1px solid #ccc;
+      background: white;
+    }
+    button {
+      margin-bottom: 10px;
+      padding: 8px 15px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div>
+    <button onclick="updatePreview()">Update Preview</button><br>
+    <textarea id="codeArea"><!-- Paste your Kadence block code here --></textarea>
+  </div>
+
+  <iframe id="preview"></iframe>
+
+  <script>
+    function updatePreview() {
+      const code = document.getElementById("codeArea").value;
+      const iframe = document.getElementById("preview");
+      const doc = iframe.contentDocument || iframe.contentWindow.document;
+      doc.open();
+      doc.write(`<!DOCTYPE html><html><head><style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        h2 { font-size: 24px; margin-bottom: 15px; }
+        p { line-height: 1.6; margin-bottom: 15px; }
+        img { max-width: 100%; height: auto; }
+        .wp-block-kadence-rowlayout { display: flex; gap: 30px; align-items: center; }
+        .wp-block-kadence-column { flex: 1; }
+        @media (max-width: 768px) {
+          .wp-block-kadence-rowlayout { flex-direction: column; }
+        }
+      </style></head><body>${code}</body></html>`);
+      doc.close();
+    }
+  </script>
+</body>
+</html>
